@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Spider-Farewell · Paris | Web of Connection</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #1a0e2a, #0a0512);
+      font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* === SPIDER-MAN ATMOSPHERE === */
+    .spider-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* web pattern overlay */
+    .web-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(255,50,50,0.08) 0px, rgba(255,50,50,0.08) 2px, transparent 2px, transparent 8px),
+        repeating-linear-gradient(135deg, rgba(50,100,255,0.05) 0px, rgba(50,100,255,0.05) 2px, transparent 2px, transparent 12px);
+      pointer-events: none;
+    }
+
+    /* spider web radial lines */
+    .spider-web-lines {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, transparent 65%, rgba(220, 20, 60, 0.08) 100%);
+    }
+
+    .spider-web-lines::before,
+    .spider-web-lines::after {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: repeating-linear-gradient(45deg, rgba(255, 0, 0, 0.1) 0px, rgba(255, 0, 0, 0.1) 1px, transparent 1px, transparent 30px);
+      transform: rotate(30deg);
+    }
+
+    /* floating spider icons */
+    .floating-spider {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.2;
+      pointer-events: none;
+      animation: crawlWeb 22s infinite linear;
+      filter: drop-shadow(0 0 3px #ff3333);
+    }
+
+    @keyframes crawlWeb {
+      0% {
+        transform: translateX(-20px) translateY(10vh) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.4;
+      }
+      80% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateX(30px) translateY(-90vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* nyc skyline silhouette */
+    .nyc-skyline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 130px;
+      background: linear-gradient(to top, #0c0a1a, transparent);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nyc-skyline::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="%23101028" d="M0,90 L25,85 L40,95 L65,75 L90,88 L115,65 L140,82 L165,55 L190,78 L215,92 L240,60 L265,83 L290,70 L315,90 L340,50 L365,75 L390,95 L415,68 L440,86 L465,55 L490,78 L515,94 L540,60 L565,82 L590,70 L615,88 L640,52 L665,74 L690,92 L715,60 L740,82 L765,70 L790,90 L815,55 L840,78 L865,94 L890,65 L915,82 L940,55 L965,78 L990,88 L1015,60 L1040,75 L1065,92 L1090,50 L1115,72 L1140,88 L1165,60 L1190,78 L1200,85 L1200,100 L0,100 Z"/><path fill="%23151530" d="M0,100 L30,92 L55,105 L85,88 L115,100 L145,82 L175,98 L205,75 L235,92 L265,80 L295,97 L325,73 L355,88 L385,102 L415,80 L445,96 L475,78 L505,93 L535,72 L565,88 L595,101 L625,76 L655,90 L685,70 L715,88 L745,99 L775,78 L805,92 L835,72 L865,87 L895,102 L925,80 L955,90 L985,73 L1015,86 L1045,100 L1075,80 L1105,93 L1135,75 L1165,89 L1195,72 L1200,78 L1200,100 L0,100 Z"/></svg>') repeat-x bottom;
+      background-size: 1200px 100px;
+      opacity: 0.35;
+    }
+
+    /* spidey mask emblem */
+    .spider-emblem {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2.5rem;
+      opacity: 0.5;
+      transition: all 0.2s;
+      filter: drop-shadow(0 0 4px #ff4d4d);
+    }
+
+    /* main card */
+    .farewell-card {
+      position: relative;
+      z-index: 20;
+      max-width: 680px;
+      width: 100%;
+      background: rgba(15, 10, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      border: 1px solid rgba(220, 60, 60, 0.6);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6), 0 0 0 2px rgba(230, 50, 50, 0.2) inset;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+    .farewell-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 45px -15px black, 0 0 0 3px rgba(255, 60, 60, 0.4) inset;
+      border-color: #e63946;
+    }
+
+    .card-inner {
+      padding: 2.5rem 2rem 2.8rem;
+      background: radial-gradient(ellipse at 20% 35%, rgba(40, 20, 60, 0.4), rgba(0,0,0,0.55));
+    }
+
+    .goodbye-tag {
+      font-family: 'Bangers', 'Impact', cursive;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: #ffbc6e;
+      border-left: 4px solid #e63946;
+      padding-left: 14px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      text-shadow: 0 0 3px #ff2200;
+    }
+
+    .recipient-name {
+      font-size: 3.2rem;
+      font-weight: 800;
+      font-family: 'Bangers', 'Poppins', cursive;
+      background: linear-gradient(135deg, #FF4D4D, #F9C851);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.2rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e63946, #ffb347, #e63946, transparent);
+      width: 100%;
+      margin: 0.7rem 0 1.4rem;
+    }
+
+    .message-content {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: #f2e8d5;
+      font-weight: 450;
+      font-family: 'Poppins', 'Segoe UI', system-ui;
+      margin: 1.4rem 0 1.8rem;
+    }
+
+    .message-content p {
+      margin-bottom: 1rem;
+    }
+
+    .highlight-peer {
+      background: rgba(230, 57, 70, 0.25);
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #ffa559;
+      display: inline-block;
+      border-left: 2px solid #ff5e5e;
+      border-right: 2px solid #ff5e5e;
+    }
+
+    .signature {
+      margin-top: 1.8rem;
+      text-align: right;
+      font-family: 'Bangers', 'Caveat', cursive;
+      font-size: 2rem;
+      color: #f5bc70;
+      border-top: 1px dashed #e63946;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .spider-icon-small {
+      font-size: 1.8rem;
+      margin-right: 6px;
+      filter: drop-shadow(0 0 2px crimson);
+    }
+
+    .github-note {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #ba8c63;
+      border-top: 1px solid rgba(220, 80, 80, 0.3);
+      padding-top: 1rem;
+      font-family: monospace;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      body {
+        padding: 1rem;
+      }
+      .recipient-name {
+        font-size: 2.4rem;
+      }
+      .message-content {
+        font-size: 1rem;
+      }
+      .signature {
+        font-size: 1.6rem;
+      }
+      .card-inner {
+        padding: 1.6rem;
+      }
+    }
+
+    /* web swing text */
+    .web-quote {
+      font-size: 0.85rem;
+      color: #ffa07a;
+      text-align: center;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- spiderman backdrop -->
+  <div class="spider-bg">
+    <div class="web-overlay"></div>
+    <div class="spider-web-lines"></div>
+    <!-- floating spiders & web particles -->
+    <div class="floating-spider" style="top: 15%; left: 10%; animation-duration: 19s;">🕷️</div>
+    <div class="floating-spider" style="top: 70%; left: 85%; animation-duration: 24s; animation-delay: -3s;">🕸️</div>
+    <div class="floating-spider" style="top: 45%; left: 92%; animation-duration: 27s; animation-delay: -7s;">🕷️</div>
+    <div class="floating-spider" style="top: 80%; left: 15%; animation-duration: 21s; animation-delay: -2s;">🕸️</div>
+    <div class="floating-spider" style="top: 30%; left: 75%; animation-duration: 29s; animation-delay: -11s;">🕷️</div>
+    <div class="nyc-skyline"></div>
+    <div class="spider-emblem">🕷️</div>
+  </div>
+
+  <!-- MAIN CARD for PARIS -->
+  <div class="farewell-card">
+    <div class="card-inner">
+      <div class="goodbye-tag">⚡ WITH GREAT POWER COMES GREAT CONNECTION ⚡</div>
+      <div class="recipient-name">PARIS</div>
+      <div class="divider"></div>
+
+      <div class="message-content">
+        <p>🕸️ Dear Paris,</p>
+        <p>I will always appreciate your ability to connect with everybody. You got hired to be a <span class="highlight-peer">🕷️ student peer leader 🕷️</span> and your job was to just talk with everybody. However, you didn't just speak to everybody. You always had the heart to try and connect with all of us. I will always remember that everyday.</p>
+        <p>🕸️ Like Spider-Man weaving webs through the city, you weave genuine bonds that last.</p>
+      </div>
+
+      <div class="signature">
+        <span class="spider-icon-small">🕷️</span> Love, Scott.
+      </div>
+
+      <div class="web-quote">“Anyone can win a fight, but connecting with others? That’s real heroism.”</div>
+
+      <div class="github-note">
+        🕷️ committed with web-swinging respect · repo: paris/spider-farewell 🕷️<br>
+        <span style="font-size: 0.65rem;">friendly neighborhood farewell</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- subtle interactive effect: card edge glow on hover -->
+  <script>
+    (function() {
+      const card = document.querySelector('.farewell-card');
+      if(card) {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const xPercent = (x / rect.width) * 100;
+          const yPercent = (y / rect.height) * 100;
+          card.style.boxShadow = `0 28px 45px -15px black, 0 0 0 2px rgba(255,80,80,0.7) inset, 0 0 15px rgba(255,40,40,0.3)`;
+          card.style.background = `radial-gradient(circle at ${xPercent}% ${yPercent}%, rgba(70, 30, 100, 0.8), rgba(10,5,20,0.9))`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.boxShadow = '';
+          card.style.background = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
